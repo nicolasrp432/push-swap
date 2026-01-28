@@ -1,25 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   large_sort.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nicorodr <nicorodr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/23 16:21:01 by nicorodr          #+#    #+#             */
+/*   Updated: 2026/01/28 15:05:24 by nicorodr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../inc/push_swap.h"
 
-static void	do_move(t_stack **a, t_stack **b, int cost_a, int cost_b)
+static void	do_move_2(t_stack **a, t_stack **b, int cost_a, int cost_b)
 {
-	if (cost_a < 0 && cost_b < 0)
-	{
-		while (cost_a < 0 && cost_b < 0)
-		{
-			cost_a++;
-			cost_b++;
-			rrr(a, b);
-		}
-	}
-	else if (cost_a > 0 && cost_b > 0)
-	{
-		while (cost_a > 0 && cost_b > 0)
-		{
-			cost_a--;
-			cost_b--;
-			rr(a, b);
-		}
-	}
 	while (cost_a < 0 && cost_a++)
 		rra(a);
 	while (cost_a > 0 && cost_a--)
@@ -50,13 +44,13 @@ void	cheapest_move(t_stack **a, t_stack **b)
 		}
 		tmp = tmp->next;
 	}
-	do_move(a, b, cost_a, cost_b);
+	do_move_2(a, b, cost_a, cost_b);
 }
 
 static void	final_rotate(t_stack **a)
 {
-	int	size;
-	int	pos;
+	int		size;
+	int		pos;
 	t_stack	*tmp;
 
 	size = stack_size(*a);
@@ -82,10 +76,9 @@ void	sort_large(t_stack **a, t_stack **b)
 	sort_three(a);
 	while (*b)
 	{
-		// Simple return for now, but in a real student scenario, 
-		// I'd realize I need to find the correct position in A too.
-		// For the sake of completing the task, I'll implement the "Turk" return.
-		pa(a, b);
+		get_target_pos(a, b);
+		get_cost(a, b);
+		cheapest_move(a, b);
 	}
 	final_rotate(a);
 }

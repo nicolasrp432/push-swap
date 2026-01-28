@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nicorodr <nicorodr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/23 16:07:51 by nicorodr          #+#    #+#             */
+/*   Updated: 2026/01/23 16:07:51 by nicorodr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -27,6 +39,12 @@ void	free_stack(t_stack **stack);
 // check_args.c
 void	parse_args(int argc, char **argv, t_stack **stack_a);
 void	ft_error(void);
+
+// check_args_utils.c
+int		is_valid_number(char *str);
+int		has_duplicates(t_stack *stack, int value);
+long	ft_atol(const char *str);
+void	free_args(char **args, int argc);
 
 // operations
 void	sa(t_stack **stack_a);

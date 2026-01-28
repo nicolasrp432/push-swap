@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   large_sort_utils.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nicorodr <nicorodr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/23 16:20:40 by nicorodr          #+#    #+#             */
+/*   Updated: 2026/01/26 14:25:28 by nicorodr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../inc/push_swap.h"
 
 void	set_position(t_stack *stack)
@@ -13,7 +25,8 @@ void	set_position(t_stack *stack)
 	}
 }
 
-static int	get_target(t_stack *stack_b, int index_a, int target_idx, int target_pos)
+static int	get_target(t_stack *stack_b, int index_a,
+					int target_idx, int target_pos)
 {
 	t_stack	*tmp_b;
 

@@ -1,90 +1,100 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   check_args.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nicorodr <nicorodr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/23 16:21:21 by nicorodr          #+#    #+#             */
+/*   Updated: 2026/01/23 16:21:21 by nicorodr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../inc/push_swap.h"
 
-void	ft_error(void)
+static int	validate_arg(char *arg)
 {
-	write(2, "Error\n", 6);
-	exit(1);
+	long	value;
+
+	if (!is_valid_number(arg))
+	{
+		write(2, "Error\n", 6);
+		exit(1);
+	}
+	value = ft_atol(arg);
+	if (value > INT_MAX || value < INT_MIN)
+	{
+		write(2, "Error\n", 6);
+		exit(1);
+	}
+	return ((int)value);
 }
 
-static int	is_number(char *str)
+static void	add_to_stack(int value, t_stack **stack_a)
+{
+	t_stack	*new_node;
+
+	if (has_duplicates(*stack_a, value))
+	{
+		write(2, "Error\n", 6);
+		exit(1);
+	}
+	new_node = stack_new(value);
+	if (!new_node)
+	{
+		write(2, "Error\n", 6);
+		exit(1);
+	}
+	stack_add_back(stack_a, new_node);
+}
+
+static void	process_args(char **args, t_stack **stack_a)
 {
 	int	i;
+	int	value;
 
 	i = 0;
-	if (str[i] == '-' || str[i] == '+')
-		i++;
-	if (!str[i])
-		return (0);
-	while (str[i])
+	while (args[i])
 	{
-		if (!ft_isdigit(str[i]))
-			return (0);
+		value = validate_arg(args[i]);
+		add_to_stack(value, stack_a);
 		i++;
 	}
-	return (1);
 }
 
-static int	check_duplicates(t_stack *stack, int value)
+static char	**create_args_array(int argc, char **argv)
 {
-	while (stack)
-	{
-		if (stack->value == value)
-			return (1);
-		stack = stack->next;
-	}
-	return (0);
-}
+	char	**args;
+	int		i;
 
-// Beginner realization: ft_atoi is not enough because it doesn't handle overflow correctly for push_swap requirements
-static long	ft_atol(const char *str)
-{
-	long	res;
-	int		sign;
-
-	res = 0;
-	sign = 1;
-	while (*str == ' ' || (*str >= 9 && *str <= 13))
-		str++;
-	if (*str == '-' || *str == '+')
+	if (argc == 2)
+		return (ft_split(argv[1], ' '));
+	args = malloc(sizeof(char *) * (argc));
+	if (!args)
 	{
-		if (*str == '-')
-			sign = -1;
-		str++;
+		write(2, "Error\n", 6);
+		exit(1);
 	}
-	while (ft_isdigit(*str))
+	i = 0;
+	while (i < argc - 1)
 	{
-		res = res * 10 + (*str - '0');
-		str++;
+		args[i] = argv[i + 1];
+		i++;
 	}
-	return (res * sign);
+	args[i] = NULL;
+	return (args);
 }
 
 void	parse_args(int argc, char **argv, t_stack **stack_a)
 {
-	int		i;
-	long	val;
-	char	**tmp;
-	int		j;
+	char	**args;
 
-	i = 1;
-	while (i < argc)
+	args = create_args_array(argc, argv);
+	if (!args || !args[0])
 	{
-		tmp = ft_split(argv[i], ' ');
-		j = 0;
-		while (tmp[j])
-		{
-			if (!is_number(tmp[j]))
-				ft_error(); // Potential leak here: tmp and its elements are not freed. Fixed later.
-			val = ft_atol(tmp[j]);
-			if (val > INT_MAX || val < INT_MIN)
-				ft_error();
-			if (check_duplicates(*stack_a, (int)val))
-				ft_error();
-			stack_add_back(stack_a, stack_new((int)val));
-			free(tmp[j]);
-			j++;
-		}
-		free(tmp);
-		i++;
+		write(2, "Error\n", 6);
+		exit(1);
 	}
+	process_args(args, stack_a);
+	free_args(args, argc);
 }
